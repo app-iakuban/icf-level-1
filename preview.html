@@ -93,12 +93,12 @@ document.addEventListener("DOMContentLoaded", function(event) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iakuban.com/icf-level-1/">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://iakuban.com/icf-level-1/assets/og.jpg">
+<meta property="og:image" content="https://iakuban.com/icf-level-1/assets/og-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://iakuban.com/icf-level-1/assets/og.jpg">
+<meta name="twitter:image" content="https://iakuban.com/icf-level-1/assets/og-v2.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -592,6 +592,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  .case{scroll-snap-align:start}
  .cvideo{display:inline-flex;align-items:center;gap:8px;margin-top:18px;border:0;background:none;padding:0;font-family:var(--body);font-size:14px;font-weight:500;color:#3D3DF0;cursor:pointer;text-align:left}
  .cvideo:hover{text-decoration:underline}
+ .case-ab+.cvideo{margin-top:auto}
  .cvideo .ic{position:relative;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--grad)}
  .cvideo .ic::after{content:'';position:absolute;left:56%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:4px 0 4px 7px;border-color:transparent transparent transparent #fff}
  .crail-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
@@ -828,166 +829,434 @@ document.addEventListener("DOMContentLoaded", function(event) {
 
 <!-- IH-HEADER:START -->
 <style>
-/* ════════════════════════════════════════════════════════════════════
-   СТАНДАРТНАЯ ШАПКА IAKUBAN — единый источник: shared/header/
-   Геометрия 1-в-1 с главной iakuban.com (MainSiteHeader.vue):
-   контейнер 1920/1440, паддинги clamp, лого clamp(18px,1.3vw,25px).
-   Все классы с префиксом ih- — не конфликтуют со стилями лендингов.
-   ⚠️ Правится ТОЛЬКО здесь, затем: python3 scripts/apply_header.py
-   ════════════════════════════════════════════════════════════════════ */
-/* Тёмная схема — пока шапка идёт поверх тёмного верха страницы.
-   Светлая (.ih-light) включается скриптом в момент, когда шапка доезжает
-   до светлого контента: граница задаётся в menu.json полем darkZone. */
-.ih-header{position:fixed;top:0;left:0;z-index:50;width:100%;
-  border-bottom:1px solid transparent;
-  background:rgba(33,33,33,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  font-family:'Poppins',system-ui,-apple-system,sans-serif;
-  transition:background-color .3s ease-out,border-color .3s ease-out}
-.ih-header.ih-light{border-bottom-color:rgba(196,207,223,.5);background:rgba(244,246,255,.95);
-  box-shadow:0 4px 24px rgba(40,52,91,.08)}
-.ih-header *{box-sizing:border-box}
-.ih-outer{margin:0 auto;width:100%;max-width:1920px;
-  padding:clamp(16px,1.56vw,30px) clamp(16px,8vw,240px)}
-.ih-inner{margin:0 auto;width:100%;max-width:1440px}
-.ih-row{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  height:clamp(40px,2.5vw,48px);width:100%}
-.ih-logo{display:inline-block;flex:0 0 auto;line-height:0}
-.ih-logo img{display:block;height:clamp(18px,1.3vw,25px);width:auto;max-width:none}
-.ih-nav{display:flex;align-items:center;gap:clamp(12px,1.25vw,24px);height:clamp(40px,2.5vw,48px)}
-.ih-link{font-size:clamp(12px,0.83vw,16px);line-height:clamp(18px,1.25vw,24px);font-weight:400;
-  color:rgba(255,255,255,.9);text-decoration:none;transition:color .2s}
-.ih-link:hover{color:#fff}
-.ih-link[aria-current="page"]{color:#fff}
-
-/* ─── выпадающее меню «Академия» ─── */
-.ih-dd{position:relative}
-.ih-dd-btn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;
-  background:none;border:0;padding:0;font-family:inherit;
-  font-size:clamp(12px,0.83vw,16px);line-height:clamp(18px,1.25vw,24px);font-weight:400;
-  color:rgba(255,255,255,.9);transition:color .2s}
-.ih-dd-btn:hover{color:#fff}
-.ih-dd-btn svg{transition:transform .2s}
-.ih-dd.is-open .ih-dd-btn svg{transform:rotate(180deg)}
-/* padding-top = невидимый мостик через зазор: курсор доходит до меню, не теряя hover */
-.ih-dd-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:50;
-  padding-top:12px;display:none}
-.ih-dd.is-open .ih-dd-panel{display:block}
-.ih-dd-menu{min-width:220px;border-radius:12px;background:#fff;padding:8px;
-  box-shadow:0 8px 30px rgba(0,0,0,.12)}
-.ih-dd-menu a{display:block;border-radius:8px;padding:10px 16px;
-  font-size:14px;line-height:1.3;color:#28345B;text-decoration:none;white-space:nowrap;
-  transition:background .15s}
-.ih-dd-menu a:hover{background:rgba(69,85,211,.05)}
-.ih-dd-hint{display:block;margin-top:2px;font-size:12px;line-height:1.25;color:#8A93AD;font-weight:400}
-.ih-dd-menu a[aria-current="page"]{background:rgba(69,85,211,.07);font-weight:500}
-
-/* ─── кнопки справа ─── */
-.ih-btn-outline,.ih-btn-solid,.ih-btn-cta{display:inline-flex;align-items:center;justify-content:center;
-  height:clamp(40px,2.5vw,48px);padding:0 clamp(14px,1.35vw,26px);
-  font-size:clamp(12px,0.83vw,16px);line-height:clamp(18px,1.25vw,24px);
-  text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,box-shadow .2s}
-.ih-btn-outline{border:1px solid rgba(255,255,255,.8);border-radius:10px;color:#fff;font-weight:400}
-.ih-btn-outline:hover{background:rgba(255,255,255,.1)}
-.ih-btn-solid{border-radius:6px;background:rgba(255,255,255,.15);color:#fff;font-weight:500;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.ih-btn-solid:hover{background:rgba(255,255,255,.22)}
-.ih-btn-cta{border-radius:10px;color:#fff;font-weight:500;
-  background:linear-gradient(118deg,#5C95FF 0%,#3D3DF0 55%,#27009A 100%)}
-.ih-btn-cta:hover{box-shadow:0 10px 28px rgba(61,61,240,.38)}
-
-/* ─── бургер и мобильное меню ─── */
-.ih-burger{display:none;cursor:pointer;background:none;border:0;color:#fff;
-  align-items:center;justify-content:center;border-radius:999px;padding:10px;flex:0 0 auto}
-.ih-burger svg{display:block}
-.ih-mobile{display:none;margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
-.ih-mobile.is-open{display:block}
-.ih-m-list{display:flex;flex-direction:column;gap:4px}
-.ih-m-btn{display:flex;width:100%;align-items:center;justify-content:space-between;cursor:pointer;
-  background:none;border:0;padding:12px 0;font-family:inherit;font-size:16px;font-weight:400;
-  color:rgba(255,255,255,.7);text-align:left;transition:color .2s}
-.ih-m-btn:hover{color:#fff}
-.ih-m-btn svg{transition:transform .2s}
-.ih-m-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.ih-m-sub{display:none;flex-direction:column;gap:4px;padding-left:16px}
-.ih-m-sub.is-open{display:flex}
-.ih-m-sub a{padding:8px 0;font-size:14px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
-.ih-m-sub a:hover,.ih-m-sub a[aria-current="page"]{color:#fff}
-.ih-m-sub .ih-dd-hint{color:rgba(255,255,255,.42)}
-/* только текстовые пункты: у кнопок .ih-btn-* свои цвета и паддинги */
-.ih-mobile>.ih-m-list>a:not([class*="ih-btn-"]){padding:12px 0;font-size:16px;color:rgba(255,255,255,.7);
-  text-decoration:none;transition:color .2s}
-.ih-mobile>.ih-m-list>a:not([class*="ih-btn-"]):hover{color:#fff}
-.ih-mobile .ih-btn-cta,.ih-mobile .ih-btn-solid,.ih-mobile .ih-btn-outline{margin-top:10px;width:100%}
-
-@media (max-width:767px){
-  .ih-nav{display:none}
-  .ih-burger{display:inline-flex}
+@font-face {font-family:'IH Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face {font-family:'IH Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family:'IH Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face {font-family:'IH Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* СТАНДАРТНАЯ ШАПКА IAKUBAN, единый источник: shared/header/.
+   Копия шапки главной и страниц Nuxt (репо платформы, frontend/shared/components/SiteTopBar.vue):
+   те же размеры, матовое стекло, вниз уезжает, вверх возвращается. Меняешь одну, меняй обе.
+   Правится только здесь, затем: python3 scripts/apply_header.py */
+/* Верх для липких блоков страницы: top:calc(var(--ih-top,72px) + 6px). Шапка уехала — ноль. */
+:root {
+  --ih-top: 72px;
 }
-@media (prefers-reduced-motion:reduce){
-  .ih-dd-btn svg,.ih-m-btn svg,.ih-link,.ih-btn-outline,.ih-btn-solid,.ih-btn-cta{transition:none}
+@media (max-width: 700px) {
+  :root {
+    --ih-top: 60px;
+  }
 }
-.ih-header a:focus-visible,.ih-header button:focus-visible{outline:2px solid #9DB4FF;outline-offset:3px;border-radius:4px}
-
-/* ════════ СВЕТЛАЯ СХЕМА (шапка доехала до светлого контента) ════════
-   Логотип, пункты и кнопки инвертируются вместе с фоном — как на главной
-   iakuban.com и на betterup.com. Включается классом .ih-light из header.js. */
-.ih-light .ih-logo img{filter:brightness(0)}
-.ih-light .ih-link,.ih-light .ih-dd-btn{color:#4C587D}
-.ih-light .ih-link:hover,.ih-light .ih-dd-btn:hover,
-.ih-light .ih-link[aria-current="page"]{color:#28345B}
-.ih-light .ih-btn-outline{border-color:#C4CFDF;color:#28345B}
-.ih-light .ih-btn-outline:hover{border-color:#626C8E;background:transparent}
-.ih-light .ih-btn-solid{background:#1E1E24;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
-.ih-light .ih-btn-solid:hover{background:#333340}
-.ih-light .ih-burger{color:#28345B}
-.ih-light .ih-mobile{border-top-color:rgba(196,207,223,.6)}
-.ih-light .ih-m-btn,.ih-light .ih-mobile>.ih-m-list>a:not([class*="ih-btn-"]){color:#4C587D}
-.ih-light .ih-m-btn:hover,.ih-light .ih-mobile>.ih-m-list>a:not([class*="ih-btn-"]):hover{color:#28345B}
-.ih-light .ih-m-sub a{color:#626C8E}
-.ih-light .ih-m-sub a:hover,.ih-light .ih-m-sub a[aria-current="page"]{color:#28345B}
-.ih-light .ih-m-sub .ih-dd-hint{color:#8A93AD}
-.ih-light a:focus-visible,.ih-light button:focus-visible{outline-color:#3D3DF0}
-@media (prefers-reduced-motion:reduce){.ih-header{transition:none}}
+html.ih-gone {
+  --ih-top: 0px;
+}
+.ih-header {
+  --ih-h: 72px;
+  --ih-glass: rgb(20 20 22 / 0.18);
+  --ih-solid: #212121;
+  --ih-pop: #2b2b2b;
+  --ih-line: rgb(255 255 255 / 0.14);
+  --ih-ink: #fff;
+  --ih-muted: rgb(255 255 255 / 0.65);
+  --ih-accent: #b9c1ff;
+  --ih-hover: rgb(255 255 255 / 0.08);
+  --ih-sep: rgb(255 255 255 / 0.25);
+  --ih-btn-line: rgb(255 255 255 / 0.7);
+  --ih-btn-text: #fff;
+  --ih-btn-fill: #fff;
+  --ih-btn-on: #14183a;
+  --ih-shadow: 0 14px 34px rgb(0 0 0 / 0.35);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--ih-h);
+  color: var(--ih-ink);
+  font-family: 'IH Montserrat', 'Montserrat', system-ui, sans-serif;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ih-header.ih-light {
+  --ih-glass: rgb(255 255 255 / 0.5);
+  --ih-solid: #fff;
+  --ih-pop: #fff;
+  --ih-line: rgb(20 24 58 / 0.14);
+  --ih-ink: #14183a;
+  --ih-muted: #565c7e;
+  --ih-accent: #2d32a4;
+  --ih-hover: #f4f6ff;
+  --ih-sep: #c9cfe8;
+  --ih-btn-line: #2d32a4;
+  --ih-btn-text: #2d32a4;
+  --ih-btn-fill: #2d32a4;
+  --ih-btn-on: #fff;
+  --ih-shadow: 0 14px 34px rgb(20 24 58 / 0.09);
+}
+/* Под шапкой разное или фото: стекло плотнее, чтобы читался весь ряд. */
+.ih-header.ih-mixed {
+  --ih-glass: rgb(20 20 22 / 0.66);
+}
+.ih-header.ih-mixed.ih-light {
+  --ih-glass: rgb(255 255 255 / 0.8);
+}
+.ih-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ih-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.ih-header.ih-moved::before {
+  border-color: var(--ih-line);
+}
+.ih-header.ih-away:not(:has(:focus-visible)) {
+  transform: translateY(-101%);
+}
+.ih-header a {
+  color: inherit;
+  text-decoration: none;
+}
+.ih-header *,.ih-header *::before,.ih-header *::after{box-sizing:border-box}
+.ih-header ul,.ih-header li,.ih-header p{margin:0;padding:0;list-style:none}
+.ih-header button{margin:0;padding:0;background:none;border:0;color:inherit}
+.ih-header a,.ih-header button{font-family:inherit;letter-spacing:normal}
+.ih-header .ih-inner {
+  position: relative;
+  width: min(1360px, 100vw - 2 * clamp(8px, 2.75vw, 40px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+.ih-header .ih-logo {
+  display: block;
+  padding: 14px 0;
+}
+.ih-header .ih-lg {
+  display: block;
+  width: 146px;
+  height: 20px;
+}
+.ih-header .ih-nav {
+  margin-left: auto;
+}
+.ih-header .ih-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ih-header .ih-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.ih-header .ih-link:hover,
+.ih-header .ih-link[aria-expanded="true"] {
+  color: var(--ih-accent);
+}
+.ih-header .ih-dd {
+  position: relative;
+}
+.ih-header .ih-dd-btn::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s;
+}
+.ih-header .ih-dd-btn[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+/* список открыт: класс is-open ставит header.js */
+.ih-header .ih-dd-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -26px;
+  width: 420px;
+  padding: 12px;
+  background: var(--ih-pop);
+  border: 1px solid var(--ih-line);
+  border-radius: 20px;
+  box-shadow: var(--ih-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s, transform 0.25s, visibility 0s 0.2s;
+}
+.ih-header .ih-dd.is-open .ih-dd-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.ih-header .ih-dd-menu::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 100%;
+}
+.ih-header .ih-dd-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+.ih-header .ih-dd-menu a:hover {
+  background: var(--ih-hover);
+}
+.ih-header .ih-dd-menu b,
+.ih-header .ih-m-sub b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.ih-header .ih-dd-menu small,
+.ih-header .ih-m-sub small {
+  display: block;
+  color: var(--ih-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.ih-header .ih-dd-menu li:last-child {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ih-line);
+}
+.ih-header .ih-dd-menu li:last-child b {
+  color: var(--ih-accent);
+}
+.ih-header .ih-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 14px;
+  padding-left: 14px;
+}
+.ih-header .ih-side::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 22px;
+  background: var(--ih-sep);
+}
+.ih-header .ih-side .ih-link span {
+  /* на 1001–1120px длинное имя вытолкнуло бы кнопку за край */
+  max-width: clamp(50px, 100vw - 960px, 160px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ih-header .ih-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1.5px solid var(--ih-btn-line);
+  border-radius: 14px;
+  color: var(--ih-btn-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.ih-header .ih-btn-cta:hover {
+  background: var(--ih-btn-fill);
+  border-color: var(--ih-btn-fill);
+  color: var(--ih-btn-on);
+}
+.ih-header .ih-burger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  margin-right: -10px;
+  cursor: pointer;
+}
+.ih-header .ih-burger i {
+  position: absolute;
+  top: 17px;
+  left: 11px;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.3s;
+}
+.ih-header .ih-burger i + i {
+  top: 25px;
+}
+.ih-header .ih-burger[aria-expanded="true"] i {
+  transform: translateY(4px) rotate(45deg);
+}
+.ih-header .ih-burger[aria-expanded="true"] i + i {
+  transform: translateY(-4px) rotate(-45deg);
+}
+.ih-header :focus-visible {
+  outline: 3px solid var(--ih-accent);
+  outline-offset: 3px;
+}
+.ih-header .ih-mobile {
+  display: none;
+  position: fixed;
+  inset: var(--ih-h) 0 0;
+  height: calc(100dvh - var(--ih-h));
+  overflow-y: auto;
+  padding: 8px clamp(20px, 4.6vw, 60px) 28px;
+  background: var(--ih-solid);
+}
+.ih-header .ih-m-btn,
+.ih-header .ih-m-l a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.ih-header .ih-m-sub {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-header .ih-m-sub a {
+  display: block;
+  padding: 9px 0;
+}
+.ih-header .ih-m-l a {
+  border-bottom: 1px solid var(--ih-line);
+}
+.ih-header .ih-m-btn {
+  width: 100%;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.ih-header .ih-m-btn::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border: solid var(--ih-accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+.ih-header .ih-m-btn[aria-expanded="true"]::after  {
+  transform: translateY(2px) rotate(225deg);
+}
+.ih-header .ih-m-b {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+.ih-header .ih-m-b .ih-btn-cta {
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 12px;
+}
+.ih-header .ih-m-b span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ih-header .ih-btn-cta.is-full {
+  background: var(--ih-btn-fill);
+  border-color: var(--ih-btn-fill);
+  color: var(--ih-btn-on);
+}
+@media (max-width: 1000px) {
+  .ih-header .ih-nav,
+  .ih-header .ih-side {
+    display: none;
+  }
+  .ih-header .ih-burger {
+    display: block;
+  }
+  .ih-header .ih-inner {
+    width: calc(100vw - 2 * clamp(20px, 4.6vw, 60px));
+  }
+  .ih-header .ih-lg {
+    width: 132px;
+    height: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .ih-header {
+    --ih-h: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ih-header,
+  .ih-header * {
+    transition-duration: 0.01ms !important;
+  }
+}
+.ih-header .ih-mobile.is-open {
+  display: block;
+}
+.ih-header .ih-m-btn[aria-expanded="false"] + .ih-m-sub {
+  display: none;
+}
 </style>
 <header class="ih-header" data-dark-zone=".hero">
-  <div class="ih-outer">
-    <div class="ih-inner">
-      <div class="ih-row">
-        <a class="ih-logo" href="https://iakuban.com/" aria-label="IAKUBAN — на главную">
-          <img src="assets/iakuban-logo.svg" alt="IAKUBAN" width="182" height="25">
-        </a>
-        <nav class="ih-nav" aria-label="Основная навигация">
-          <div class="ih-dd">
-            <button class="ih-dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Академия <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-            <div class="ih-dd-panel">
-              <div class="ih-dd-menu" role="menu">
-          <a href="https://iakuban.com/coaching-from-zero/">Введение в коучинг</a>
-          <a href="https://iakuban.com/coaching-as-a-business/">Коучинг для жизни и бизнеса</a>
-          <a href="https://iakuban.com/icf-level-1/" aria-current="page">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
-          <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
-          <a href="https://iakuban.com/mentor-coaching-essentials/">Основы менторинга<span class="ih-dd-hint">аккредитация ICF, CCE</span></a>
-              </div>
-            </div>
-          </div>
-          <a class="ih-link" href="https://iakuban.com/about/">О нас</a>
-        <a class="ih-btn-cta" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20%C2%AB%D0%9C%D0%B0%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%9A%D0%BE%D1%83%D1%87%D0%B8%D0%BD%D0%B3%D0%B0%C2%BB" target="_blank" rel="noopener">Оставить заявку</a>
-        </nav>
-        <button class="ih-burger" type="button" aria-label="Меню" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
-      </div>
-      <div class="ih-mobile">
-        <div class="ih-m-list">
-          <button class="ih-m-btn" type="button" aria-expanded="false">Академия <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="ih-m-sub">
-          <a href="https://iakuban.com/coaching-from-zero/">Введение в коучинг</a>
-          <a href="https://iakuban.com/coaching-as-a-business/">Коучинг для жизни и бизнеса</a>
-          <a href="https://iakuban.com/icf-level-1/" aria-current="page">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
-          <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
-          <a href="https://iakuban.com/mentor-coaching-essentials/">Основы менторинга<span class="ih-dd-hint">аккредитация ICF, CCE</span></a>
-          </div>
-          <a href="https://iakuban.com/about/">О нас</a>
-        <a class="ih-btn-cta" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20%C2%AB%D0%9C%D0%B0%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%9A%D0%BE%D1%83%D1%87%D0%B8%D0%BD%D0%B3%D0%B0%C2%BB" target="_blank" rel="noopener">Оставить заявку</a>
-        </div>
-      </div>
+  <div class="ih-inner">
+    <a class="ih-logo" href="https://iakuban.com/" aria-label="IAKUBAN, на главную"><svg class="ih-lg" role="img" aria-label="Iakuban" viewBox="0 0 182 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M70.8525 13.5986C70.8525 15.3385 71.1966 16.8724 71.8848 18.2002C72.5729 19.5051 73.5939 20.5242 74.9473 21.2568C76.3006 21.9664 77.9639 22.3213 79.9365 22.3213C81.9089 22.3212 83.5603 21.9664 84.8906 21.2568C86.2211 20.5471 87.2195 19.5393 87.8848 18.2344C88.5728 16.9295 88.917 15.4067 88.917 13.667V0H92.0479V13.8047C92.0479 16.1398 91.5547 18.1432 90.5684 19.8145C89.582 21.4856 88.1823 22.7673 86.3701 23.6602C84.558 24.5529 82.4016 25 79.9014 25C77.2866 25 75.039 24.5529 73.1582 23.6602C71.3002 22.7673 69.878 21.4969 68.8916 19.8486C67.9052 18.1774 67.4121 16.174 67.4121 13.8389V0H70.8525V13.5986ZM3.40625 24.5186H0V0H3.40625V24.5186ZM35.7852 24.5186H31.9658L28.8506 18.2344H13.4229L10.2891 24.5186H6.81348L19.2354 0H23.3643L35.7852 24.5186ZM42.585 14.3398L58.8594 0H63.3672L51.9775 10.0273C52.6655 10.0731 53.2967 10.2332 53.8701 10.5078C54.4436 10.7825 54.9714 11.1496 55.4531 11.6074C55.9576 12.0651 56.4163 12.6142 56.8291 13.2549L64.1582 24.5186H60.2012L53.6641 14.3203C52.9071 13.1527 52.0352 12.4997 51.0488 12.3623C50.0625 12.2021 49.0302 12.5917 47.9521 13.5303L42.585 18.2559V24.5186H39.1777V0H42.585V14.3398ZM113.852 0C116.008 7.57584e-07 117.717 0.526978 118.979 1.58008C120.24 2.63313 120.871 4.06368 120.871 5.87207C120.871 7.01657 120.63 8.0124 120.148 8.85938C119.69 9.70642 119.013 10.3821 118.118 10.8857C117.456 11.2512 116.674 11.5166 115.772 11.6836C116.89 11.7785 117.878 12.0372 118.737 12.4658C119.815 12.9695 120.641 13.679 121.215 14.5947C121.811 15.4876 122.109 16.5406 122.109 17.7539C122.109 19.1275 121.777 20.3292 121.111 21.3594C120.446 22.3666 119.494 23.1449 118.256 23.6943C117.04 24.2438 115.583 24.5186 113.886 24.5186H97.5762V0H113.852ZM153.489 24.5186H149.67L146.555 18.2344H131.127L127.993 24.5186H124.518L136.938 0H141.067L153.489 24.5186ZM178.834 20.5225V0H182V24.5186H177.837L160.048 3.94727V24.5186H156.882V0H161.046L178.834 20.5225ZM100.983 21.7715H113.37C114.425 21.7715 115.331 21.6001 116.088 21.2568C116.845 20.8906 117.43 20.3869 117.843 19.7461C118.279 19.0823 118.497 18.3151 118.497 17.4453C118.497 16.5296 118.29 15.7504 117.877 15.1094C117.487 14.4457 116.925 13.942 116.191 13.5986C115.457 13.2323 114.574 13.0488 113.542 13.0488H100.983V21.7715ZM14.7764 15.5215H27.5049L21.1592 2.72266L14.7764 15.5215ZM132.48 15.5215H145.209L138.863 2.72266L132.48 15.5215ZM100.983 10.4736H113.232C114.081 10.4736 114.815 10.3136 115.435 9.99316C116.054 9.64977 116.536 9.18015 116.88 8.58496C117.224 7.96696 117.395 7.24582 117.396 6.42188C117.396 5.23143 117.005 4.32711 116.226 3.70898C115.469 3.06797 114.356 2.74707 112.888 2.74707H100.983V10.4736Z" fill="currentColor"/></svg></a>
+    <nav class="ih-nav" aria-label="Главное меню">
+      <ul>
+        <li class="ih-dd">
+          <button class="ih-link ih-dd-btn" type="button" aria-expanded="false" aria-controls="ih-programs" aria-label="Обучение: открыть список программ">Обучение</button>
+          <ul class="ih-dd-menu" id="ih-programs">
+          <li><a href="https://iakuban.com/coaching-from-zero/"><b>Введение в коучинг</b><small>Три видеоурока и сессия с коучем</small></a></li>
+          <li><a href="https://iakuban.com/coaching-for-life-and-business/"><b>Коучинг для жизни и бизнеса</b><small>Тренинг в Zoom</small></a></li>
+          <li><a href="https://iakuban.com/icf-level-1/" aria-current="page"><b>Обучение коучингу</b><small>Аккредитация ICF, Level 1</small></a></li>
+          <li><a href="https://iakuban.com/icf-level-2/"><b>The Alchemist's Path</b><small>Аккредитация ICF, Level 2</small></a></li>
+          <li><a href="https://iakuban.com/mentor-coaching-essentials/"><b>Основы менторинга для коучей</b><small>Аккредитация ICF, CCE</small></a></li>
+          <li><a href="https://iakuban.com/obuchenie/"><b>Сравнить программы</b></a></li>
+          </ul>
+        </li>
+        <li><a class="ih-link" href="https://iakuban.com/coaches">Коучи</a></li>
+        <li><a class="ih-link" href="https://iakuban.com/reviews/level-1/">Отзывы</a></li>
+        <li><a class="ih-link" href="https://iakuban.com/tests">Тесты</a></li>
+        <li><a class="ih-link" href="https://iakuban.com/about/">О нас</a></li>
+      </ul>
+    </nav>
+    <div class="ih-side">
+      <a class="ih-link ih-login" href="https://app.iakuban.com/login"><span>Войти</span></a>
+      <a class="ih-btn-cta" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20%C2%AB%D0%9C%D0%B0%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%9A%D0%BE%D1%83%D1%87%D0%B8%D0%BD%D0%B3%D0%B0%C2%BB" target="_blank" rel="noopener">Оставить заявку</a>
+    </div>
+    <button class="ih-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="ih-sheet"><i></i><i></i></button>
+  </div>
+  <div class="ih-mobile" id="ih-sheet">
+    <button class="ih-m-btn" type="button" aria-expanded="true" aria-controls="ih-m-programs">Обучение</button>
+    <ul class="ih-m-sub" id="ih-m-programs">
+          <li><a href="https://iakuban.com/coaching-from-zero/"><b>Введение в коучинг</b><small>Три видеоурока и сессия с коучем</small></a></li>
+          <li><a href="https://iakuban.com/coaching-for-life-and-business/"><b>Коучинг для жизни и бизнеса</b><small>Тренинг в Zoom</small></a></li>
+          <li><a href="https://iakuban.com/icf-level-1/" aria-current="page"><b>Обучение коучингу</b><small>Аккредитация ICF, Level 1</small></a></li>
+          <li><a href="https://iakuban.com/icf-level-2/"><b>The Alchemist's Path</b><small>Аккредитация ICF, Level 2</small></a></li>
+          <li><a href="https://iakuban.com/mentor-coaching-essentials/"><b>Основы менторинга для коучей</b><small>Аккредитация ICF, CCE</small></a></li>
+          <li><a href="https://iakuban.com/obuchenie/"><b>Сравнить программы</b></a></li>
+    </ul>
+    <ul class="ih-m-l">
+        <li><a href="https://iakuban.com/coaches">Коучи</a></li>
+        <li><a href="https://iakuban.com/reviews/level-1/">Отзывы</a></li>
+        <li><a href="https://iakuban.com/tests">Тесты</a></li>
+        <li><a href="https://iakuban.com/about/">О нас</a></li>
+    </ul>
+    <div class="ih-m-b">
+      <a class="ih-btn-cta is-full" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20%C2%AB%D0%9C%D0%B0%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%9A%D0%BE%D1%83%D1%87%D0%B8%D0%BD%D0%B3%D0%B0%C2%BB" target="_blank" rel="noopener">Оставить заявку</a>
+      <a class="ih-btn-cta ih-login" href="https://app.iakuban.com/login"><span>Войти</span></a>
     </div>
   </div>
 </header>
@@ -997,85 +1266,147 @@ document.addEventListener("DOMContentLoaded", function(event) {
 (function(){
   var header = document.querySelector('.ih-header');
   if(!header) return;
+  var root = document.documentElement;
   var dd = header.querySelector('.ih-dd');
-  var ddBtn = dd && dd.querySelector('.ih-dd-btn');
+  var ddBtn = header.querySelector('.ih-dd-btn');
   var burger = header.querySelector('.ih-burger');
   var mobile = header.querySelector('.ih-mobile');
-  var mBtn = header.querySelector('.ih-m-btn');
-  var mSub = header.querySelector('.ih-m-sub');
-  var closeTimer = null;
+  var closeTimer = null, hovered = false;
 
-  // ─── цветовая схема под фоном страницы ───
-  // Пока шапка идёт поверх тёмного верха — тёмная; как только нижняя граница
-  // тёмной зоны уходит под шапку, включается светлая схема (класс ih-light).
-  var darkZone = header.getAttribute('data-dark-zone');
-  var zoneEl = null;
+  // Вошедшему в кабинет вместо «Войти» показываем имя: профиль лежит в cookie домена
+  try {
+    var m = document.cookie.match(/(?:^|; )public_profile=([^;]*)/);
+    var u = m && JSON.parse(decodeURIComponent(m[1]));
+    if(u){
+      var name = u.first_name ? u.first_name + (u.last_name ? ' ' + u.last_name : '') : u.email;
+      var logins = header.querySelectorAll('.ih-login');
+      for(var i=0;i<logins.length;i++){
+        logins[i].href = logins[i].href.replace(/\/login\/?$/, '/');
+        logins[i].firstElementChild.textContent = name;
+      }
+    }
+  } catch(e){}
 
+  // ─── тон: стекло почти без заливки, цвет текста следует за страницей под шапкой ───
+  // Копия frontend/shared/headerTone.ts платформы: меняешь одну, меняй обе.
+  var POINTS = [0.05, 0.12, 0.36, 0.46, 0.56, 0.68, 0.84, 0.94];
+  function lightness(x, y){
+    var left = 1, sum = 0, photo = false, els = document.elementsFromPoint(x, y);
+    for(var i=0;i<els.length;i++){
+      if(header.contains(els[i])) continue;
+      var css = getComputedStyle(els[i]);
+      if(css.position === 'fixed') continue;
+      if(left > 0.3 && (/^(IMG|VIDEO|CANVAS|IFRAME)$/.test(els[i].tagName) || css.backgroundImage.indexOf('url(') !== -1)) photo = true;
+      var layers = [css.backgroundColor];
+      if(css.backgroundImage.indexOf('gradient(') !== -1) layers.unshift(css.backgroundImage);
+      layers.forEach(function(layer){
+        var list = (layer.match(/rgba?\([^)]+\)/g) || []).map(function(c){
+          var p = c.replace(/^rgba?\(|\)$/g, '').split(/[\s,\/]+/).map(Number);
+          return [p[0], p[1], p[2], p[3] === undefined ? 1 : p[3]];
+        });
+        if(!list.length) return;
+        function avg(k){ return list.reduce(function(a, c){ return a + c[k]; }, 0) / list.length; }
+        var alpha = avg(3) * Number(css.opacity);
+        sum += left * alpha * (0.299 * avg(0) + 0.587 * avg(1) + 0.114 * avg(2)) / 255;
+        left *= 1 - alpha;
+      });
+      if(left < 0.05) break;
+    }
+    return {value: sum + left, photo: photo};
+  }
   function syncScheme(){
-    if(!darkZone) return;
-    // ищем лениво: скрипт шапки выполняется раньше, чем секции ниже появятся в DOM
-    if(!zoneEl || !zoneEl.isConnected) zoneEl = document.querySelector(darkZone);
-    if(!zoneEl) return;
-    var headerHeight = header.getBoundingClientRect().height;
-    header.classList.toggle('ih-light', zoneEl.getBoundingClientRect().bottom <= headerHeight);
+    // до DOMContentLoaded страницы под шапкой ещё нет, тон стоит в разметке
+    if(document.readyState === 'loading' || mobile.classList.contains('is-open')) return;
+    var y = header.offsetHeight / 2;
+    var points = POINTS.map(function(p){ return lightness(p * window.innerWidth, y); });
+    var light = points.filter(function(p){ return p.value > 0.5; }).length;
+    header.classList.toggle('ih-light', light * 2 >= POINTS.length);
+    // разное под шапкой или фото: заливка плотнее, иначе часть текста пропадёт
+    header.classList.toggle('ih-mixed', (light > 0 && light < POINTS.length) ||
+      points.some(function(p){ return p.photo || (p.value > 0.25 && p.value < 0.75); }));
   }
-
-  if(darkZone){
-    syncScheme();
-    document.addEventListener('DOMContentLoaded', syncScheme);
-    window.addEventListener('load', syncScheme);
-    window.addEventListener('scroll', syncScheme, {passive:true});
-    // высота тёмной зоны зависит от ширины окна — пересчитываем и на resize
-    window.addEventListener('resize', syncScheme, {passive:true});
-  }
+  document.addEventListener('DOMContentLoaded', syncScheme);
+  window.addEventListener('load', syncScheme);
+  window.addEventListener('resize', syncScheme, {passive:true});
+  setInterval(syncScheme, 700);
 
   function setDrop(open){
-    if(!dd) return;
     clearTimeout(closeTimer);
+    if(!open) hovered = false;
     dd.classList.toggle('is-open', open);
     ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-
-  if(dd){
-    // hover — с задержкой закрытия: курсор успевает дойти до меню, даже если срежет угол
-    dd.addEventListener('mouseenter', function(){ setDrop(true); });
-    dd.addEventListener('mouseleave', function(){
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(function(){ setDrop(false); }, 250);
-    });
-    // клик — для тач-устройств и клавиатуры
-    ddBtn.addEventListener('click', function(e){
-      e.stopPropagation();
-      setDrop(!dd.classList.contains('is-open'));
-    });
-    document.addEventListener('click', function(e){
-      if(!dd.contains(e.target)) setDrop(false);
-    });
+  function setSheet(open){
+    mobile.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    root.style.overflow = open ? 'hidden' : '';
   }
+  function sheetOpen(){ return mobile.classList.contains('is-open'); }
 
-  if(burger && mobile){
-    burger.addEventListener('click', function(e){
-      e.stopPropagation();
-      var open = !mobile.classList.contains('is-open');
-      mobile.classList.toggle('is-open', open);
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if(!open && mSub){ mSub.classList.remove('is-open'); mBtn.setAttribute('aria-expanded','false'); }
-    });
-  }
+  // ─── вниз уезжает, вверх возвращается ───
+  var last = Math.max(0, window.scrollY);
+  header.classList.toggle('ih-moved', last > 8);
+  window.addEventListener('scroll', function(){
+    var y = Math.max(0, window.scrollY);
+    header.classList.toggle('ih-moved', y > 8);
+    syncScheme();
+    if(Math.abs(y - last) < 6) return;
+    var away = y > last && y > 160 && !sheetOpen() && !header.querySelector(':focus-visible');
+    header.classList.toggle('ih-away', away);
+    root.classList.toggle('ih-gone', away);
+    if(y > last) setDrop(false);
+    last = y;
+  }, {passive:true});
 
-  if(mBtn && mSub){
-    mBtn.addEventListener('click', function(){
-      var open = !mSub.classList.contains('is-open');
-      mSub.classList.toggle('is-open', open);
-      mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
+  dd.addEventListener('pointerenter', function(e){
+    if(e.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    if(dd.classList.contains('is-open')) return;
+    setDrop(true); hovered = true;
+  });
+  dd.addEventListener('pointerleave', function(e){
+    if(e.pointerType !== 'mouse') return;
+    closeTimer = setTimeout(function(){ setDrop(false); }, 250);
+  });
+  // открыто наведением: первый клик мышью не закрывает
+  ddBtn.addEventListener('click', function(){
+    var open = hovered || !dd.classList.contains('is-open');
+    setDrop(open); hovered = false;
+  });
+  dd.addEventListener('focusout', function(e){ if(!dd.contains(e.relatedTarget)) setDrop(false); });
+  dd.addEventListener('keydown', function(e){
+    var step = {ArrowDown:1, ArrowUp:-1}[e.key];
+    if(!step) return;
+    e.preventDefault();
+    setDrop(true);
+    var all = [].slice.call(dd.querySelectorAll('.ih-dd-menu a'));
+    var at = all.indexOf(document.activeElement);
+    all[at < 0 ? (step > 0 ? 0 : all.length - 1) : (at + step + all.length) % all.length].focus();
+  });
+  document.addEventListener('pointerdown', function(e){ if(!dd.contains(e.target)) setDrop(false); });
+
+  burger.addEventListener('click', function(){ setSheet(!sheetOpen()); });
+  mobile.addEventListener('click', function(e){ if(e.target.closest('a')) setSheet(false); });
+  var mBtn = header.querySelector('.ih-m-btn');
+  mBtn.addEventListener('click', function(){
+    mBtn.setAttribute('aria-expanded', mBtn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  });
+  var wide = window.matchMedia('(min-width:1001px)');
+  if(wide.addEventListener) wide.addEventListener('change', function(){ setSheet(false); });
 
   document.addEventListener('keydown', function(e){
-    if(e.key !== 'Escape') return;
-    setDrop(false);
-    if(mobile){ mobile.classList.remove('is-open'); burger.setAttribute('aria-expanded','false'); }
-    if(mSub){ mSub.classList.remove('is-open'); mBtn.setAttribute('aria-expanded','false'); }
+    if(e.key === 'Escape'){
+      if(dd.classList.contains('is-open')){ setDrop(false); ddBtn.focus(); }
+      if(sheetOpen()){ setSheet(false); burger.focus(); }
+      return;
+    }
+    // открытое меню закрывает страницу целиком: Tab ходит по кругу «кнопка меню → пункты»
+    if(e.key !== 'Tab' || !sheetOpen()) return;
+    var all = [burger].concat([].slice.call(mobile.querySelectorAll('a,button')).filter(function(el){ return el.offsetParent; }));
+    var at = all.indexOf(document.activeElement);
+    e.preventDefault();
+    all[at < 0 ? 0 : (at + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus();
   });
 })();
 
@@ -1181,7 +1512,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
      и тот же виджет работает и здесь, и на страницах платформы. Подключение
      живёт в шапке, потому что она уже разъезжается по всем лендингам одной
      командой и другого общего блока у статики нет. -->
-<script src="https://iakuban.com/chat-widget.js?v=20261109-1" defer></script>
+<script src="https://iakuban.com/chat-widget.js?v=20261223-2" defer></script>
 <!-- IH-HEADER:END -->
 
 <main>
@@ -1193,7 +1524,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <i class="hero-glow"></i>
  <div class="hero-in">
  <div>
- <p class="eyebrow">программа «Магия и наука коучинга» · аккредитована ICF, уровень Level 1</p>
+ <p class="eyebrow">программа «The Magic &amp; Science of Coaching» · аккредитована ICF, уровень Level 1</p>
  <h1>Обучение коучингу онлайн <span class="grad">по стандартам ICF</span></h1>
  <p class="sub">Аккредитованная ICF программа в живом формате за 3&nbsp;месяца: практика с первого дня, сертификат на 75 часов и <b>первые платящие клиенты ещё во время обучения</b>. Ведёт лично Алексей Якубан, коуч PCC ICF.</p>
  <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20%C2%AB%D0%9C%D0%B0%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BD%D0%B0%D1%83%D0%BA%D0%B0%20%D0%BA%D0%BE%D1%83%D1%87%D0%B8%D0%BD%D0%B3%D0%B0%C2%BB" target="_blank" rel="noopener">Начать путь в коучинг ICF</a>
@@ -1588,7 +1919,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <div class="row was"><span>сильный бизнес, но «жизнь по накатанной» и директивное управление</span></div>
  <div class="row now"><span>коуч по стандартам ICF с доходом 3 700 € в месяц, коучинг встроен в продукт, запущен YouTube-проект</span></div>
  </div>
- <q>В масштабе всего, что со мной произошло — я реально сорвала куш. Идите в коучинг, если хотите прожить жизнь по плюсу.</q>
+ <q>В масштабе всего, что со мной произошло — я реально сорвала куш.</q>
  <button class="cvideo" data-video="https://kinescope.io/embed/6NjH16KYq4wyHMNEwH6c9H" data-name="Яромила Юланова" data-quote="«В масштабе всего, что со мной произошло — я реально сорвала куш.»"><span class="ic" aria-hidden="true"></span>Смотреть видеоотзыв</button>
  </article>
  <article class="case">
@@ -1612,8 +1943,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <div class="row was"><span>работа с клиентами без международного статуса</span></div>
  <div class="row now"><span>собрала свою группу и заработала 5 700 € ещё во время обучения</span></div>
  </div>
- <q>Выхожу из процесса обучения с новым уровнем уверенности и ценности себя как профессионала.</q>
- <button class="cvideo" data-video="https://kinescope.io/embed/srLE43FYwnFvAygTfB5VAg" data-name="Мария Силаева" data-quote="«Выхожу из процесса обучения с новым уровнем уверенности и ценности себя как профессионала.»"><span class="ic" aria-hidden="true"></span>Смотреть видеоотзыв</button>
+ <button class="cvideo" data-video="https://kinescope.io/embed/srLE43FYwnFvAygTfB5VAg" data-name="Мария Силаева"><span class="ic" aria-hidden="true"></span>Смотреть видеоотзыв</button>
  </article>
  <article class="case">
  <div class="case-top">
@@ -1660,8 +1990,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <div class="row was"><span>директивный стиль: «слушать людей вообще не способен — обычно это меня должны слушать»</span></div>
  <div class="row now"><span>ведёт коуч-сессии, перестроил управление командой: больше вопросов, меньше давления — результаты растут</span></div>
  </div>
- <q>Сотрудники кайфуют: я стал задавать им больше вопросов и меньше давить.</q>
- <button class="cvideo" data-video="https://kinescope.io/embed/4ABtau8B6kxYtDFDchBpjk" data-name="Артур Белый" data-quote="«Сотрудники кайфуют: я стал задавать им больше вопросов и меньше давить.»"><span class="ic" aria-hidden="true"></span>Смотреть видеоотзыв</button>
+ <button class="cvideo" data-video="https://kinescope.io/embed/4ABtau8B6kxYtDFDchBpjk" data-name="Артур Белый"><span class="ic" aria-hidden="true"></span>Смотреть видеоотзыв</button>
  </article>
  <article class="case">
  <div class="case-top">
@@ -1829,7 +2158,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  </tbody>
  </table>
  </div>
- <p class="path-win">Выпускник аккредитованной программы экономит на заявке <b>до $300 пошлины и около 10 недель ожидания</b>, и ему не нужно ничего доказывать ICF задним числом. После ACC следующая ступень — PCC: к ней ведёт <a href="https://iakuban.com/icf-level-2/">вторая ступень, программа «Путь Алхимика» (аккредитация ICF, Level 2)</a>.</p>
+ <p class="path-win">Выпускник аккредитованной программы экономит на заявке <b>до $300 пошлины и около 10 недель ожидания</b>, и ему не нужно ничего доказывать ICF задним числом. После ACC следующая ступень — PCC: к ней ведёт <a href="https://iakuban.com/icf-level-2/">вторая ступень, программа «The Alchemist's Path» (аккредитация ICF, Level 2)</a>.</p>
  <p class="path-note">Пошлины и сроки: данные coachingfederation.org, август 2026. Экзамен ICF обязателен на обоих путях. Полная карта пути — уровни, стоимость, реалистичные сроки — в гиде <a href="https://iakuban.com/kak-stat-kouchem-icf/">«Как стать коучем по стандартам ICF»</a>.</p>
  </div>
  </div>
@@ -1986,7 +2315,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  </details>
  <details>
  <summary>Что я получу после окончания?</summary>
- <p>Сертификат академии <b>о прохождении программы, аккредитованной ICF (Level 1), 75 часов</b>, подготовку к заявке на квалификацию ACC, клиентскую практику и доступ к сообществу выпускников. Дальше вторая ступень, программа «Путь Алхимика» (Level 2), и подготовка к заявке на PCC.</p>
+ <p>Сертификат академии <b>о прохождении программы, аккредитованной ICF (Level 1), 75 часов</b>, подготовку к заявке на квалификацию ACC, клиентскую практику и доступ к сообществу выпускников. Дальше вторая ступень, программа «The Alchemist's Path» (Level 2), и подготовка к заявке на PCC.</p>
  </details>
  <details>
  <summary>Зачем вообще сертификация ICF?</summary>
